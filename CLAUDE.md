@@ -16,7 +16,6 @@ App som holder styr på innkjøp og sluttchips i et pokerparti og regner ut hvem
 - Stack: se PRODUCT.md §9. Er den ikke besluttet ennå, spør før du setter opp prosjektet.
 
 ## Verktøy i repoet
-- Første økt → `/intervju` for å fylle ut produktbibelen.
 - Beslutning tatt → `/oppdater-bibel`.
 - Endring i oppgjørsberegningen → følg skillen `oppgjor`.
 - Før commit → `/sjekk`.

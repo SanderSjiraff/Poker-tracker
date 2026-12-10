@@ -2,7 +2,19 @@
 
 En app som gjør det lett å telle chips og gjøre opp etter en pokerkveld. Én person, «banken», fører alt på én telefon: hvem som har kjøpt inn for hva, og hvor mange chips hver har igjen til slutt. Appen regner ut hvem som skylder hvem, med færrest mulig overføringer.
 
+Appen er laget som en **Claude-app (artifact)**: den kjører inne i Claude på claude.ai, i Claude-appen på mobil og på desktop, og lagrer kveldene i Claude-kontoen din. Den samme koden bygges også som en vanlig nettside som lagrer i nettleseren.
+
 Appen flytter aldri penger. Den regner bare ut og viser oppgjøret.
+
+| Ny kveld | Kvelden | Utelling |
+|---|---|---|
+| <img src="docs/skjermbilder/1-ny-kveld.png" width="240" alt="Ny kveld: chipfarger med verdi og buy-in"> | <img src="docs/skjermbilder/2-kvelden.png" width="240" alt="Kvelden: spillerliste med beløp og panel med rebuy"> | <img src="docs/skjermbilder/3-utelling.png" width="240" alt="Utelling: antall chips per farge og igjen i potten"> |
+
+| Oppgjør | Tidligere kvelder |
+|---|---|
+| <img src="docs/skjermbilder/4-oppgjor.png" width="240" alt="Oppgjør: hvem betaler hvem og pall"> | <img src="docs/skjermbilder/5-tidligere-kvelder.png" width="240" alt="Tidligere kvelder: sum per spiller og liste over kvelder"> |
+
+Skjermbildene viser oppdiktede testdata.
 
 ## Hva den gjør
 
@@ -14,13 +26,19 @@ Appen flytter aldri penger. Den regner bare ut og viser oppgjøret.
 - **Alt kan sjekkes:** inn, ut og netto per spiller, med klokkeslett for hvert innkjøp.
 - **Tidligere kvelder:** liste over avsluttede kvelder og sum per spiller over alle kvelder (antall kvelder, beste kveld, sum gevinst). Kvelder kan slettes.
 
+## Laget som Claude-artifact
+
+En Claude-artifact er en nettside som ligger på claude.ai og kan bruke Claude sine tjenester. Denne appen bruker artifactens database: hver person som er logget inn, får sin egen private lagring, så kvelder og historikk følger kontoen og ikke telefonen. Er man ikke logget inn, lagres det bare i nettleseren, og appen sier fra om det.
+
+Artifacten bygges med `npm run build:artifact` og lastes opp som filene i `dist-artifact/`. Den trenger databasen (`db`) og brukerinfo (`user`) fra Claude. Den er utviklet med [Claude Code](https://claude.com/claude-code).
+
 ## To versjoner av samme kode
 
-| | Nettversjon | Claude-artifact |
+| | Claude-artifact | Nettversjon |
 |---|---|---|
-| Bygg | `npm run build` → `dist/` | `npm run build:artifact` → `dist-artifact/` |
-| Lagring | Bare i nettleseren (`localStorage`) | I Claude-kontoen (artifactens database, privat per bruker) |
-| Uten nett | Ja, skriftene er pakket med appen | Nei |
+| Bygg | `npm run build:artifact` → `dist-artifact/` | `npm run build` → `dist/` |
+| Lagring | I Claude-kontoen (privat per bruker) | Bare i nettleseren (`localStorage`) |
+| Uten nett | Nei | Ja, skriftene er pakket med appen |
 
 All lagring går gjennom `src/lagring.ts`, så resten av appen er lik i begge.
 
@@ -61,10 +79,11 @@ src/
 docs/
   PRODUCT.md      produktbibelen: hva appen skal og ikke skal gjøre
   notater/        beslutningslogg
+  skjermbilder/   bildene i denne README-en
 ```
 
 ## Teknologi
 
 Vite, React 19, TypeScript, Vitest og oxlint. Skrifter: Space Grotesk og Inter.
 
-Utviklet sammen med [Claude Code](https://claude.com/claude-code). `CLAUDE.md` og `.claude/skills/` inneholder arbeidsreglene som ble brukt.
+`CLAUDE.md` og `.claude/skills/` inneholder arbeidsreglene Claude Code følger i prosjektet.

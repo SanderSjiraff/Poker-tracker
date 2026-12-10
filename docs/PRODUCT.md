@@ -1,6 +1,6 @@
 # Poker Hvem Skylder: produktbibel
 
-Versjon 1.6, 2026-12-10. Fylles ut med `/intervju` og holdes oppdatert med `/oppdater-bibel`.
+Versjon 1.6, 2026-12-10. Holdes oppdatert med `/oppdater-bibel`.
 
 ## §1 Hva og hvorfor
 En app som holder styr på hvor mye hver spiller har kjøpt seg inn for i et pokerparti, og hvor mange chips hver har igjen til slutt, slik at det er lett å se hvem som skylder hvem.
