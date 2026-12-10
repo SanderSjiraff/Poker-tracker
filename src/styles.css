@@ -1,0 +1,141 @@
+/* Leire, lys modus (PRODUCT.md §9) */
+:root {
+  --bg: #f7f3ee;
+  --flate: #fffcf9;
+  --valgt: #fbeadf;
+  --tekst: #2b211c;
+  --demp: #6e6259;
+  --linje: #efe2d8;
+  --aksent: #dd7331;
+  --pa-aksent: #2b1a12;
+  --lenke: #b7561a;
+  --knapp: #f2e8df;
+  --pluss: #3f7a55;
+  --minus: #a63d32;
+  --tittel: 'Space Grotesk', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tekst); font: 16px/1.4 Inter, system-ui, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: default; }
+h1, h2, h3 { font-family: var(--tittel); margin: 0; }
+h1 { font-size: 28px; font-weight: 700; }
+p { margin: 0; }
+.demp { color: var(--demp); font-size: 14px; }
+.feil { color: var(--minus); }
+.skjult { position: absolute; left: -9999px; }
+
+.side { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+.topp { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.potten { text-align: right; }
+.potten b { display: block; font-family: var(--tittel); font-size: 28px; line-height: 1.1; }
+.tilbake { align-self: flex-start; background: none; border: 0; padding: 8px 0; color: var(--lenke); font-size: 15px; }
+
+/* Kort og lister */
+.kort { background: var(--flate); border-radius: 18px; overflow: hidden; }
+.kort.luft { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.liste { list-style: none; margin: 0; padding: 0; }
+.rad { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--linje); }
+.rad.valgt { background: var(--valgt); }
+.rad-velg { flex: 1; min-width: 0; min-height: 60px; border: 0; background: none; text-align: left; padding: 0; display: flex; flex-direction: column; justify-content: center; }
+.navn { font-family: var(--tittel); font-size: 18px; font-weight: 600; }
+.under { font-size: 13px; color: var(--demp); }
+.laast { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--demp); }
+.pille { height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: var(--knapp); font-weight: 600; }
+.rad.valgt .pille { background: var(--aksent); color: var(--pa-aksent); }
+.rad.ny input { flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; font-size: 16px; }
+.rad.ny button { height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--linje); background: transparent; color: var(--demp); font-weight: 600; }
+
+.status { display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; color: var(--demp); font-size: 14px; text-align: left; }
+.prikk { width: 8px; height: 8px; border-radius: 50%; background: var(--aksent); flex: none; }
+
+/* Panelet nederst */
+.panel { margin-top: auto; position: sticky; bottom: 12px; background: var(--flate); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -6px 24px rgba(43, 33, 28, 0.08); }
+.panel-topp { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.panel-topp h2 { font-size: 24px; }
+.hoved { height: 54px; border-radius: 16px; border: 0; background: var(--aksent); color: var(--pa-aksent); font-family: var(--tittel); font-size: 20px; font-weight: 700; }
+.omriss { height: 48px; border-radius: 16px; border: 2px solid var(--lenke); background: transparent; color: var(--lenke); font-weight: 600; }
+.lenker { display: flex; justify-content: space-between; gap: 12px; }
+.lenke { background: none; border: 0; padding: 6px 0; color: var(--lenke); font-size: 14px; text-decoration: underline; }
+.stepper { display: flex; align-items: center; gap: 10px; }
+.steg { width: 64px; height: 56px; flex: none; border-radius: 16px; border: 0; background: var(--knapp); font-family: var(--tittel); font-size: 19px; font-weight: 700; }
+.eget { flex: 1; min-width: 0; text-align: center; }
+.eget span { display: block; font-size: 12px; color: var(--demp); }
+.eget input { width: 100%; border: 0; background: transparent; text-align: center; font-family: var(--tittel); font-size: 30px; font-weight: 700; }
+.kjop { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.kjop li { display: flex; justify-content: space-between; align-items: center; }
+
+/* Chips */
+.chip { width: 44px; height: 44px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--chip-bg); color: var(--chip-tekst); border: 4px dashed var(--chip-kant); box-shadow: 0 0 0 3px var(--chip-bg), 0 0 0 4px rgba(0, 0, 0, 0.18); font-family: var(--tittel); font-size: 14px; font-weight: 700; }
+.chip.stor { width: 52px; height: 52px; border-width: 5px; font-size: 15px; }
+.chip.knapp { cursor: pointer; font-size: 20px; padding: 0; }
+.chipvalg { display: flex; flex-wrap: wrap; gap: 12px; padding: 4px; }
+.verdi { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--linje); }
+.verdi.tom { border-color: var(--lenke); }
+.verdi input { width: 52px; border: 0; background: transparent; text-align: right; font-family: var(--tittel); font-size: 18px; font-weight: 700; }
+.fjern { width: 36px; height: 44px; border: 0; background: none; color: var(--demp); display: flex; align-items: center; justify-content: center; }
+.teller { display: flex; align-items: center; gap: 6px; }
+.teller button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--knapp); font-size: 22px; }
+.teller input { width: 52px; height: 44px; border-radius: 12px; border: 1px solid var(--linje); background: var(--bg); text-align: center; font-family: var(--tittel); font-size: 20px; font-weight: 700; }
+
+/* Summer og oppgjør */
+.linje { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.linje.sum { padding-top: 8px; border-top: 1px solid var(--linje); }
+.stort-tall { font-family: var(--tittel); font-size: 28px; font-weight: 700; }
+.pluss { color: var(--pluss); }
+.minus { color: var(--minus); }
+.betaling { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--linje); font-size: 17px; }
+.betaling b { font-family: var(--tittel); }
+.betaling .belop { margin-left: auto; font-family: var(--tittel); font-size: 20px; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--linje); }
+th:first-child, td:first-child { text-align: left; }
+tfoot td { font-weight: 700; }
+details { border-bottom: 1px solid var(--linje); padding: 10px 0; }
+summary { font-family: var(--tittel); font-weight: 600; cursor: pointer; }
+details ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--demp); }
+
+/* Fase 2: chips per spiller, statusmeldinger, velg hvem som telles */
+.chip.mini { width: 16px; height: 16px; border-width: 2px; box-shadow: 0 0 0 1px var(--chip-bg), 0 0 0 2px rgba(0, 0, 0, 0.18); }
+.sluttchips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--demp); margin-top: 4px; }
+.sluttchips > span { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--tekst); }
+.sluttrad { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linje); }
+.sluttrad .sluttchips { flex: 1; margin-top: 0; }
+.sluttrad b { font-family: var(--tittel); }
+.potten > span { display: block; }
+.melding { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 16px; border: 0; background: var(--knapp); text-align: left; font-size: 14px; }
+.melding b { font-family: var(--tittel); font-size: 18px; }
+.melding.ok { background: #e3efe6; color: var(--pluss); }
+.melding.ok span { color: var(--tekst); }
+.melding.feil { background: #f6e0dc; color: var(--minus); }
+.melding.feil span { color: var(--tekst); }
+.velg-spiller { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.velg-spiller .pille { flex: none; height: 36px; }
+.velg-spiller .pille.valgt { background: var(--aksent); color: var(--pa-aksent); }
+.total { font-family: var(--tittel); font-size: 18px; font-weight: 700; white-space: nowrap; }
+.under.laast { font-size: 13px; }
+
+/* Chips per spiller og pallen på oppgjøret */
+.tilbake.fram { align-self: flex-end; margin-bottom: -8px; }
+.navn-knapp { border: 0; background: none; padding: 4px 0; font-family: var(--tittel); font-weight: 600; font-size: 17px; text-decoration: underline dotted var(--demp); text-underline-offset: 4px; }
+.navn-knapp.aapen { color: var(--lenke); text-decoration-color: var(--lenke); }
+.betaling { border-bottom: 0; }
+.kort.liste > li { border-bottom: 1px solid var(--linje); }
+.kort.liste > li:last-child, .kort.liste > li.rad:last-child { border-bottom: 0; }
+.chips-rad { display: flex; flex-direction: column; gap: 6px; margin: -4px 12px 12px; padding: 10px 12px; border-radius: 12px; background: var(--bg); font-size: 14px; }
+.chips-rad .sluttchips { margin-top: 0; }
+.pall { display: flex; justify-content: center; align-items: flex-end; gap: 8px; padding-top: 8px; }
+.trinn { flex: 1; max-width: 130px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.pall-navn { font-family: var(--tittel); font-weight: 600; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.pall-belop { font-family: var(--tittel); font-weight: 700; font-size: 15px; }
+.blokk { width: 100%; margin-top: 6px; border-radius: 12px 12px 0 0; display: flex; justify-content: center; padding-top: 8px; font-family: var(--tittel); font-size: 26px; font-weight: 700; color: #2b1a12; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08); }
+.trinn-1 .blokk { height: 96px; background: linear-gradient(160deg, #f3d77a, #d4a72c); }
+.trinn-2 .blokk { height: 70px; background: linear-gradient(160deg, #eceef0, #b9bec4); }
+.trinn-3 .blokk { height: 50px; background: linear-gradient(160deg, #e3ae7e, #bf7d45); }
+.varsel { margin: 0; padding: 8px 16px; background: #f6e0dc; color: var(--minus); font-size: 13px; text-align: center; }
+.historikk-knapp { align-self: center; flex: none; color: var(--lenke); }
+.omriss.slett { border-color: var(--minus); color: var(--minus); }
+.hoved.slett { background: var(--minus); color: #fff; }
