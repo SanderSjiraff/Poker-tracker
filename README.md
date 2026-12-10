@@ -22,7 +22,7 @@ Skjermbildene viser oppdiktede testdata.
 - **Spillere:** nye spillere starter på buy-in. Beløpet kan endres med −25/+25 før runden starter, og man kan gå tilbake og endre chips og buy-in.
 - **Underveis:** rebuy med ett trykk, eller annet beløp. Feiltrykk kan angres. Spillere som går tidlig, telles ut og låses.
 - **Utelling:** «Ferdig? Tell ut alle» går gjennom spillerne én etter én. «Igjen i potten» oppdateres for hvert trykk, så det er lett å se når tellingen går opp.
-- **Oppgjør:** hvem betaler hvem, chips per spiller og en pall med gull, sølv og bronse. Går ikke tellingen opp, vises avviket i stedet, og man teller på nytt.
+- **Oppgjør:** hvem betaler hvem, chips per spiller og en pall med gull, sølv og bronse. Går ikke tellingen opp, vises avviket i stedet, og man teller på nytt. En ferdig kveld kan lagres i historikken eller forkastes.
 - **Alt kan sjekkes:** inn, ut og netto per spiller, med klokkeslett for hvert innkjøp.
 - **Tidligere kvelder:** liste over avsluttede kvelder og sum per spiller over alle kvelder (antall kvelder, beste kveld, sum gevinst). Kvelder kan slettes.
 
@@ -30,7 +30,7 @@ Skjermbildene viser oppdiktede testdata.
 
 En Claude-artifact er en nettside som ligger på claude.ai og kan bruke Claude sine tjenester. Denne appen bruker artifactens database: hver person som er logget inn, får sin egen private lagring, så kvelder og historikk følger kontoen og ikke telefonen. Er man ikke logget inn, lagres det bare i nettleseren, og appen sier fra om det.
 
-Artifacten bygges med `npm run build:artifact` og lastes opp som filene i `dist-artifact/`. Den trenger databasen (`db`) og brukerinfo (`user`) fra Claude. Den er utviklet med [Claude Code](https://claude.com/claude-code).
+Artifacten bygges med `npm run build:artifact` og lastes opp som filene i `dist-artifact/`. Den trenger databasen (`db`) og brukerinfo (`user`) fra Claude. Appen er utviklet med [Claude Code](https://claude.com/claude-code).
 
 ## To versjoner av samme kode
 
@@ -77,13 +77,9 @@ src/
   testdata.ts     fem oppdiktede kvelder
   styles.css      fargepaletten «Leire»
 docs/
-  PRODUCT.md      produktbibelen: hva appen skal og ikke skal gjøre
-  notater/        beslutningslogg
   skjermbilder/   bildene i denne README-en
 ```
 
 ## Teknologi
 
 Vite, React 19, TypeScript, Vitest og oxlint. Skrifter: Space Grotesk og Inter.
-
-`CLAUDE.md` og `.claude/skills/` inneholder arbeidsreglene Claude Code følger i prosjektet.

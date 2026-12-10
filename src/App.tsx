@@ -925,6 +925,7 @@ function OppgjorSide({
 }) {
   const [sjekk, setSjekk] = useState(false)
   const [bekreft, setBekreft] = useState(false)
+  const [valg, setValg] = useState<'lagre' | 'forkast' | null>(null) // avslutt kvelden
   const [lagrer, setLagrer] = useState(false)
   const [lagreFeil, setLagreFeil] = useState('')
   const [aapen, setAapen] = useState<{ i: number; navn: string } | null>(null)
@@ -1057,34 +1058,45 @@ function OppgjorSide({
       {avslutt && (
         <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
           {lagreFeil && <p className="feil">Kunne ikke lagre kvelden: {lagreFeil}. Prøv igjen.</p>}
-          {bekreft ? (
+          {valg ? (
             <>
               <p style={{ textAlign: 'center' }}>
-                {r?.status === 'ok'
+                {valg === 'lagre'
                   ? 'Kvelden avsluttes og lagres i historikken.'
-                  : 'Kvelden går ikke opp og blir ikke lagret. Den slettes.'}
+                  : r?.status === 'ok'
+                    ? 'Kvelden forkastes uten å lagres. Den kan ikke hentes tilbake.'
+                    : 'Kvelden går ikke opp og blir ikke lagret. Den slettes.'}
               </p>
               <button
-                className="hoved"
+                className={valg === 'lagre' ? 'hoved' : 'hoved slett'}
                 disabled={lagrer}
                 onClick={() => {
                   setLagrer(true)
                   setLagreFeil('')
-                  avslutt(r?.status === 'ok').catch((e: unknown) => {
+                  avslutt(valg === 'lagre').catch((e: unknown) => {
                     setLagreFeil(e instanceof Error ? e.message : String(e))
                     setLagrer(false)
                   })
                 }}
               >
-                {lagrer ? 'Lagrer …' : r?.status === 'ok' ? 'Ja, avslutt og lagre' : 'Ja, slett og start ny'}
+                {lagrer ? 'Lagrer …' : valg === 'lagre' ? 'Ja, avslutt og lagre' : 'Ja, forkast og start ny'}
               </button>
-              <button className="lenke" style={{ alignSelf: 'center' }} onClick={() => setBekreft(false)}>
+              <button className="lenke" style={{ alignSelf: 'center' }} onClick={() => setValg(null)}>
                 Avbryt
               </button>
             </>
+          ) : r?.status === 'ok' ? (
+            <>
+              <button className="hoved" onClick={() => setValg('lagre')}>
+                Avslutt og lagre kvelden
+              </button>
+              <button className="lenke" style={{ alignSelf: 'center' }} onClick={() => setValg('forkast')}>
+                Forkast uten å lagre
+              </button>
+            </>
           ) : (
-            <button className={r?.status === 'ok' ? 'hoved' : 'omriss'} onClick={() => setBekreft(true)}>
-              {r?.status === 'ok' ? 'Avslutt og lagre kvelden' : 'Ny kveld'}
+            <button className="omriss" onClick={() => setValg('forkast')}>
+              Ny kveld
             </button>
           )}
         </div>

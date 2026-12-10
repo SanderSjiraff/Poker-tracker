@@ -10,6 +10,12 @@ dist/
 dist-artifact/
 coverage/
 
+# Arbeidsfiler som bare ligger lokalt (GitHub skal bare ha det som trengs for appen)
+.claude/
+CLAUDE.md
+docs/PRODUCT.md
+docs/notater/
+
 # OS / editor
 Thumbs.db
 .DS_Store
