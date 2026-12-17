@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { CHIPFARGER, fargeFor, finnFarge } from './chipfarger'
 import {
   beregnOppgjor,
@@ -20,6 +20,7 @@ import {
 import { konto, nettleser, type Lager } from './lagring'
 import type { Innkjop, Kveld, LagretKveld, Oppsett, SpillerData } from './typer'
 import { testkvelder } from './testdata'
+import { filnavn, lagFil, lesFil, nyeKvelder } from './sikkerhetskopi'
 
 // Ingen pengeberegning her: alt regnes i oppgjor.ts. Design: PRODUCT.md §9.
 
@@ -1215,7 +1216,112 @@ function Historikk({
           })}
         </ul>
       )}
+
+      {kvelder && <Sikkerhetskopi lager={lager} kvelder={kvelder} lagtInn={() => setRunde((r) => r + 1)} />}
     </main>
+  )
+}
+
+const SIST_LAGRET = 'sikkerhetskopi.sist'
+
+// Lagre alle kveldene som en fil, og hente dem inn igjen: backup, ny telefon, eller flytte mellom
+// nettversjonen og Claude-artifacten. Kvelder som finnes fra før, hoppes over (sikkerhetskopi.ts).
+function Sikkerhetskopi({ lager, kvelder, lagtInn }: { lager: Lager; kvelder: LagretKveld[]; lagtInn: () => void }) {
+  const [melding, setMelding] = useState<{ tekst: string; feil?: boolean } | null>(null)
+  const [jobber, setJobber] = useState(false)
+  const [sist, setSist] = useState(() => Number(localStorage.getItem(SIST_LAGRET)) || null)
+  const velger = useRef<HTMLInputElement>(null)
+
+  const lagre = async () => {
+    const laget = Date.now()
+    const fil = new File([lagFil(kvelder, laget)], filnavn(laget), { type: 'application/json' })
+    const merk = () => {
+      try {
+        localStorage.setItem(SIST_LAGRET, String(laget))
+      } catch {
+        // Bare en påminnelse.
+      }
+      setSist(laget)
+    }
+    // Mobil: delingsarket (Lagre i Filer, send til deg selv …). Ellers: vanlig nedlasting.
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [fil] })) {
+      try {
+        await navigator.share({ files: [fil], title: 'Hvem skylder – sikkerhetskopi' })
+        merk()
+        setMelding({ tekst: `Lagret ${kvelder.length} kvelder.` })
+        return
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return // avbrutt av brukeren
+      }
+    }
+    const url = URL.createObjectURL(fil)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = fil.name
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 10000)
+    merk()
+    setMelding({ tekst: `Lastet ned ${fil.name} med ${kvelder.length} kvelder.` })
+  }
+
+  const hent = async (fil: File) => {
+    setJobber(true)
+    setMelding(null)
+    try {
+      const fraFil = lesFil(await fil.text())
+      const nye = nyeKvelder(await lager.hentHistorikk(), fraFil)
+      for (const k of nye) await lager.leggIHistorikk(k)
+      const fantes = fraFil.length - nye.length
+      setMelding({
+        tekst:
+          nye.length === 0
+            ? `Ingen nye kvelder. Alle ${fraFil.length} fantes fra før.`
+            : `La inn ${nye.length} ${nye.length === 1 ? 'kveld' : 'kvelder'}${fantes ? ` (${fantes} fantes fra før)` : ''}.`,
+      })
+      if (nye.length) lagtInn()
+    } catch (e) {
+      setMelding({ tekst: e instanceof Error ? e.message : String(e), feil: true })
+    } finally {
+      setJobber(false)
+    }
+  }
+
+  return (
+    <section className="kort luft">
+      <h2 style={{ fontSize: 18 }}>Sikkerhetskopi</h2>
+      <p className="demp">
+        {lager.hvor === 'nettleser'
+          ? 'Kveldene ligger bare på denne enheten. Lagre en kopi av og til, så mister du dem ikke om du bytter eller mister telefonen.'
+          : 'Lagre kveldene som en fil, eller hent inn kvelder fra nettversjonen av appen.'}
+        {sist && ` Sist lagret ${dato(sist)}.`}
+      </p>
+      <div className="knapperad">
+        <button className="omriss" onClick={() => void lagre()} disabled={kvelder.length === 0 || jobber}>
+          Lagre som fil
+        </button>
+        <button className="omriss" onClick={() => velger.current?.click()} disabled={jobber}>
+          {jobber ? 'Henter …' : 'Hent fra fil'}
+        </button>
+      </div>
+      <input
+        ref={velger}
+        type="file"
+        accept="application/json,.json"
+        className="skjult"
+        onChange={(e) => {
+          const fil = e.target.files?.[0]
+          e.target.value = '' // samme fil kan velges igjen
+          if (fil) void hent(fil)
+        }}
+      />
+      {melding && (
+        <p className={melding.feil ? 'feil' : 'demp'} role="status">
+          {melding.tekst}
+        </p>
+      )}
+    </section>
   )
 }
 

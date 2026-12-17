@@ -32,6 +32,15 @@ En Claude-artifact er en nettside som ligger på claude.ai og kan bruke Claude s
 
 Artifacten bygges med `npm run build:artifact` og lastes opp som filene i `dist-artifact/`. Den trenger databasen (`db`) og brukerinfo (`user`) fra Claude. Appen er utviklet med [Claude Code](https://claude.com/claude-code).
 
+## Som app på telefonen
+
+Nettversjonen ligger på **https://sandersjiraff.github.io/Poker-tracker/** og kan legges på hjemskjermen. Da åpner den i fullskjerm med eget ikon, uten innlogging, og virker uten nett:
+
+- **iPhone (Safari):** Del-knappen → «Legg til på Hjem-skjerm».
+- **Android (Chrome):** menyen ⋮ → «Installer app» eller «Legg til på startsiden».
+
+Kveldene lagres da bare på den telefonen. Under «Tidligere kvelder» → **Sikkerhetskopi** kan alle kveldene lagres som en fil og hentes inn igjen, for eksempel på en ny telefon. Kvelder som finnes fra før, hoppes over, så samme fil kan hentes inn flere ganger uten at noe blir dobbelt.
+
 ## To versjoner av samme kode
 
 | | Claude-artifact | Nettversjon |
@@ -39,8 +48,9 @@ Artifacten bygges med `npm run build:artifact` og lastes opp som filene i `dist-
 | Bygg | `npm run build:artifact` → `dist-artifact/` | `npm run build` → `dist/` |
 | Lagring | I Claude-kontoen (privat per bruker) | Bare i nettleseren (`localStorage`) |
 | Uten nett | Nei | Ja, skriftene er pakket med appen |
+| Publiseres | Lastes opp til Claude | Automatisk på GitHub Pages ved push til `main` (`.github/workflows/pages.yml`), bare når test, lint og bygg går gjennom |
 
-All lagring går gjennom `src/lagring.ts`, så resten av appen er lik i begge.
+All lagring går gjennom `src/lagring.ts`, så resten av appen er lik i begge. Nettversjonen har også en offline-fil (`sw.js`), som `vite.config.ts` lager ved bygging med lista over alle filene.
 
 ## Kom i gang
 
@@ -72,6 +82,7 @@ src/
   oppgjor.ts      pengelogikken (rene funksjoner)
   App.tsx         skjermene, uten egne beregninger
   lagring.ts      lagring i nettleseren eller i Claude-kontoen
+  sikkerhetskopi.ts  lagre og hente kveldene som fil (sjekker filen før noe legges inn)
   typer.ts        datamodellen
   chipfarger.ts   de faste chipfargene
   testdata.ts     fem oppdiktede kvelder

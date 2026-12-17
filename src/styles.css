@@ -28,7 +28,7 @@ p { margin: 0; }
 .feil { color: var(--minus); }
 .skjult { position: absolute; left: -9999px; }
 
-.side { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+.side { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding: max(20px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
 .topp { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .potten { text-align: right; }
 .potten b { display: block; font-family: var(--tittel); font-size: 28px; line-height: 1.1; }
@@ -53,10 +53,12 @@ p { margin: 0; }
 .prikk { width: 8px; height: 8px; border-radius: 50%; background: var(--aksent); flex: none; }
 
 /* Panelet nederst */
-.panel { margin-top: auto; position: sticky; bottom: 12px; background: var(--flate); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -6px 24px rgba(43, 33, 28, 0.08); }
+.panel { margin-top: auto; position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); background: var(--flate); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -6px 24px rgba(43, 33, 28, 0.08); }
 .panel-topp { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .panel-topp h2 { font-size: 24px; }
 .hoved { height: 54px; border-radius: 16px; border: 0; background: var(--aksent); color: var(--pa-aksent); font-family: var(--tittel); font-size: 20px; font-weight: 700; }
+.knapperad { display: flex; gap: 8px; }
+.knapperad > * { flex: 1; }
 .omriss { height: 48px; border-radius: 16px; border: 2px solid var(--lenke); background: transparent; color: var(--lenke); font-weight: 600; }
 .lenker { display: flex; justify-content: space-between; gap: 12px; }
 .lenke { background: none; border: 0; padding: 6px 0; color: var(--lenke); font-size: 14px; text-decoration: underline; }

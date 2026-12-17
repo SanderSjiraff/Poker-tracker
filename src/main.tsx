@@ -11,6 +11,14 @@ if (import.meta.env.MODE !== 'artifact') {
   void import('@fontsource/space-grotesk/700.css')
 }
 
+// Offline-filen (lages bare ved bygging av nettversjonen, se vite.config.ts): appen virker uten nett.
+if (import.meta.env.PROD && import.meta.env.MODE !== 'artifact' && 'serviceWorker' in navigator)
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // Ikke nødvendig for å bruke appen.
+    })
+  })
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
